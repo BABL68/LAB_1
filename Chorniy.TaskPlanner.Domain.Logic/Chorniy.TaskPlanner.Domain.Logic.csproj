@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Chorniy.TaskPlanner.DataAccess.Abstractions\Chorniy.TaskPlanner.DataAccess.Abstractions.csproj" />
     <ProjectReference Include="..\Chorniy.TaskPlanner.Domain.Models\Chorniy.TaskPlanner.Domain.Models.csproj" />
   </ItemGroup>
 

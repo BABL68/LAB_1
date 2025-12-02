@@ -1,43 +1,28 @@
 ﻿using System;
 using System.Linq;
+using System.Collections.Generic;
 using Chorniy.TaskPlanner.Domain.Models;
 using Chorniy.TaskPlanner.Domain.Models.Enums;
+using Chorniy.TaskPlanner.DataAccess.Abstractions;
+
 namespace Chorniy.TaskPlanner.Domain.Logic
 {
     public class SimpleTaskPlanner
     {
+        private readonly IWorkItemsRepository _repository;
 
-        public WorkItem[] CreatePlan(WorkItem[] items)
+        public SimpleTaskPlanner(IWorkItemsRepository repository)
         {
-
-            var itemsAsList = items.ToList();
-
-
-            itemsAsList.Sort(CompareWorkItems);
-
-
-            return itemsAsList.ToArray();
+            _repository = repository;
         }
 
-
-        private static int CompareWorkItems(WorkItem firstItem, WorkItem secondItem)
+        public WorkItem[] CreatePlan()
         {
-
-            int priorityComparison = secondItem.Priority.CompareTo(firstItem.Priority);
-            if (priorityComparison != 0)
-            {
-                return priorityComparison;
-            }
-
-
-            int dateComparison = firstItem.DueDate.CompareTo(secondItem.DueDate);
-            if (dateComparison != 0)
-            {
-                return dateComparison;
-            }
-
-
-            return string.Compare(firstItem.Title, secondItem.Title, StringComparison.Ordinal);
+            return _repository.GetAll()
+                .Where(item => !item.IsCompleted)
+                .OrderBy(item => item.DueDate)                
+                .ThenByDescending(item => item.Priority)       
+                .ToArray();
         }
     }
 }
